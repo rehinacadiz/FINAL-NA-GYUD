@@ -1,4 +1,5 @@
 from rest_framework import serializers
+from rest_framework.exceptions import AuthenticationFailed
 from .models import User
 
 
@@ -53,6 +54,22 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
         return token
 
     def validate(self, attrs):
+        identifier = attrs.get(self.username_field)
+
+        if isinstance(identifier, str) and "@" in identifier:
+            matching_users = list(
+                User.objects.filter(email__iexact=identifier)
+                .only("username")[:2]
+            )
+
+            if len(matching_users) > 1:
+                raise AuthenticationFailed(
+                    "No active account found with the given credentials."
+                )
+
+            if matching_users:
+                attrs[self.username_field] = matching_users[0].get_username()
+
         data = super().validate(attrs)
 
         data["role"] = self.user.role
