@@ -40,6 +40,16 @@ RENDER DEPLOYMENT:
    render.yaml from the repository root and creates the Django service and database.
 3. Wait for the deployment to finish, then open the service's onrender.com URL.
 
+FIRST ADMIN WITHOUT RENDER SHELL:
+1. In the web service Environment settings, temporarily add:
+   ELIGTAS_BOOTSTRAP_ADMIN_USERNAME, ELIGTAS_BOOTSTRAP_ADMIN_EMAIL, and
+   ELIGTAS_BOOTSTRAP_ADMIN_PASSWORD. Use a strong, unique password.
+2. Set the web service start command to the startCommand in render.yaml and deploy.
+   The command creates the first main_admin, or resets that same account's password.
+   It will not promote a regular account or add another superuser.
+3. After the deploy succeeds, remove all three bootstrap variables and redeploy.
+   Do not share or commit these values.
+
 The included Blueprint selects Render's free plans for a demo. Free web services
 can sleep when idle, and free Postgres expires after 30 days. Upgrade the database
 before relying on it for persistent data. Existing records in the local db.sqlite3
