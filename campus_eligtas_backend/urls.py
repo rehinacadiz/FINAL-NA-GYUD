@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.urls import path, include
+from django.views.generic import RedirectView
 from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
@@ -21,6 +22,7 @@ router.register(r'incidents', IncidentViewSet)
 router.register(r'settings', SystemSettingViewSet, basename='settings')
 
 urlpatterns = [
+    path('', RedirectView.as_view(url='/static/frontend/index.html', permanent=False)),
     path('admin/', admin.site.urls),
     path('api/', include(router.urls)),
     path('api/accounts/', include('accounts.urls')), # Routes /api/accounts/register/

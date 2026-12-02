@@ -1,0 +1,9 @@
+Django==6.1.4
+djangorestframework==3.18.3
+djangorestframework-simplejwt==5.5.1
+django-cors-headers==4.9.0
+channels==4.3.2
+dj-database-url>=2.3,<4
+psycopg[binary]>=3.2,<4
+whitenoise>=6.8,<7
+uvicorn[standard]>=0.34,<1

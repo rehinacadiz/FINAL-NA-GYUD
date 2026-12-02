@@ -14,8 +14,8 @@ INSTALL:
 2. Copy js/role-dashboard.js into your existing js folder.
 3. Copy css/role-dashboard.css into your existing css folder.
 4. Keep your existing css/style.css and assets/logo.png.
-5. Open js/role-dashboard.js and set API_BASE to your Django backend address.
-   It currently uses http://127.0.0.1:8000.
+5. The frontend uses http://127.0.0.1:8000 for local development on port 5500,
+   and automatically uses the current site origin when deployed with Django.
 6. Ensure login stores:
    localStorage.setItem("accessToken", data.access);
    localStorage.setItem("refreshToken", data.refresh);
@@ -33,3 +33,14 @@ IMPORTANT:
   current model/API described in the project does not yet provide ownership/assignment
   or responder location endpoints.
 - Do not expose Django SECRET_KEY or other server secrets in frontend files.
+
+RENDER DEPLOYMENT:
+1. Push this repository to GitHub.
+2. In Render, choose New > Blueprint and connect this repository. Render reads
+   render.yaml from the repository root and creates the Django service and database.
+3. Wait for the deployment to finish, then open the service's onrender.com URL.
+
+The included Blueprint selects Render's free plans for a demo. Free web services
+can sleep when idle, and free Postgres expires after 30 days. Upgrade the database
+before relying on it for persistent data. Existing records in the local db.sqlite3
+are not copied into the Render database automatically.

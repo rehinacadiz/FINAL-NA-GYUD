@@ -286,7 +286,10 @@
       // 2. Fetch Data from Django Backend (with fallback)
       async function fetchIncidents() {
         try {
-          const response = await fetch('http://127.0.0.1:8000/api/incidents/', {
+          const apiBase = window.location.port === '5500'
+            ? 'http://127.0.0.1:8000'
+            : window.location.origin;
+          const response = await fetch(`${apiBase}/api/incidents/`, {
             headers: { 'Authorization': `Bearer ${token}` }
           });
           if (response.ok) {
