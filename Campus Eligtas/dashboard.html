@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Admin | Campus E-LIGTAS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/role-dashboard.css">
+</head>
+<body>
+    <aside class="app-sidebar">
+        <div class="brand">
+            <img src="assets/logo.png" alt="Campus E-LIGTAS">
+            <span>Campus E-LIGTAS</span>
+        </div>
+        <nav>
+            <a class="active" href="dashboard.html">Main Dashboard</a>
+            <a href="users.html">User Directory</a>
+            <a href="buildings.html">Buildings &amp; Nodes</a>
+            <a href="reports.html">Incident Reports</a>
+            <a href="settings.html">System Settings</a>
+            <a id="djangoAdminLink" href="/admin/">Create Admin Accounts</a>
+        </nav>
+        <button data-logout class="logout-btn">Logout</button>
+    </aside>
+
+    <main class="app-main">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">ADMINISTRATION</p>
+                <h1>Main Admin Dashboard</h1>
+                <p>Welcome, <strong id="adminName">Main Admin</strong>.</p>
+            </div>
+        </header>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Manage Campus E-LIGTAS</h2>
+                    <p>Choose an administration tool from the navigation menu.</p>
+                </div>
+            </div>
+            <p class="muted">
+                DRRM, University, and Safety dashboards use separate role-specific
+                accounts. Log out and sign in with the matching account to open
+                those dashboards.
+            </p>
+        </section>
+
+        <section class="metric-grid" aria-label="Administration links">
+            <a class="metric-card" href="users.html">
+                <span>User administration</span>
+                <strong>Accounts</strong>
+                <small>View the account directory</small>
+            </a>
+            <a class="metric-card" href="buildings.html">
+                <span>Campus resources</span>
+                <strong>Buildings</strong>
+                <small>Manage buildings and E-LIGTAS nodes</small>
+            </a>
+            <a class="metric-card" href="reports.html">
+                <span>Emergency activity</span>
+                <strong>Reports</strong>
+                <small>Review incident reports</small>
+            </a>
+            <a class="metric-card" href="settings.html">
+                <span>Platform configuration</span>
+                <strong>Settings</strong>
+                <small>Review system settings</small>
+            </a>
+        </section>
+    </main>
+
+    <script>
+        const rolePages = {
+            main_admin: "dashboard.html",
+            drrm_admin: "drrm-dashboard.html",
+            university_admin: "university-dashboard.html",
+            safety_admin: "safety-dashboard.html"
+        };
+        const accessToken = localStorage.getItem("accessToken");
+        const userRole = localStorage.getItem("userRole");
+
+        if (!accessToken || userRole !== "main_admin") {
+            window.location.replace(
+                accessToken && rolePages[userRole]
+                    ? rolePages[userRole]
+                    : "index.html"
+            );
+        } else {
+            document.getElementById("adminName").textContent =
+                localStorage.getItem("username") || "Main Admin";
+
+            if (window.location.port === "5500") {
+                document.getElementById("djangoAdminLink").href =
+                    "http://127.0.0.1:8000/admin/";
+            }
+        }
+
+        document.querySelector("[data-logout]").addEventListener("click", () => {
+            ["accessToken", "refreshToken", "userRole", "username"]
+                .forEach((key) => localStorage.removeItem(key));
+            window.location.replace("index.html");
+        });
+    </script>
+</body>
+</html>

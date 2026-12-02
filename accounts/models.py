@@ -7,8 +7,6 @@ ROLE_CHOICES = (
     ('safety_admin', 'Safety Office Admin'),
     ('university_admin', 'University Admin'),
     ('drrm_admin', 'DRRM Team Admin'),
-    ('responder', 'Security Team'),
-    ('student', 'Student'),
 )
 
 STATUS_CHOICES = (
@@ -18,11 +16,11 @@ STATUS_CHOICES = (
 
 
 class User(AbstractUser):
+    REQUIRED_FIELDS = ['email', 'role']
 
     role = models.CharField(
         max_length=30,
-        choices=ROLE_CHOICES,
-        default='student'
+        choices=ROLE_CHOICES
     )
 
     status = models.CharField(

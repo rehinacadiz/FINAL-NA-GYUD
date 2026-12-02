@@ -289,7 +289,7 @@ async function loadUsers() {
 
         document.getElementById("drrmUsers").textContent =
             users.filter(user =>
-                ["drrm_admin", "responder"].includes(user.role)
+                user.role === "drrm_admin"
             ).length;
 
         document.getElementById("officeUsers").textContent =
@@ -318,8 +318,8 @@ async function loadUsers() {
                 university_admin: "University Admin",
                 safety_admin: "Safety Office Admin",
                 drrm_admin: "DRRM Team Admin",
-                responder: "Security Team",
-                student: "Student"
+                responder: "Security Team (legacy)",
+                student: "Student (legacy)"
             };
 
             const statusColor = user.status === "active"

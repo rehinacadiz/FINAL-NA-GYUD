@@ -89,11 +89,6 @@ Login
 
 </button>
 
-<div class="text-center mt-3">
-    <span>Don't have an account? </span>
-    <a href="register.html" class="text-decoration-none text-danger fw-bold">Sign Up</a>
-</div>
-
 </form>
 
 <hr>
@@ -136,8 +131,6 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
         university_admin: "university-dashboard.html",
         drrm_admin: "drrm-dashboard.html",
         safety_admin: "safety-dashboard.html",
-        responder: "responder-dashboard.html",
-        student: "student-dashboard.html",
         main_admin: "dashboard.html"
     };
 
@@ -171,7 +164,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
         const dashboard = rolePages[data.role];
 
         if (!dashboard) {
-            alert("Your account does not have an assigned dashboard.");
+            alert("This account does not have a website dashboard. Contact a site administrator.");
             return;
         }
 

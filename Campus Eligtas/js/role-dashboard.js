@@ -16,11 +16,10 @@
 
     // Dashboard pages by role
     const rolePages = {
+        main_admin: "dashboard.html",
         university_admin: "university-dashboard.html",
         drrm_admin: "drrm-dashboard.html",
-        safety_admin: "safety-dashboard.html",
-        responder: "responder-dashboard.html",
-        student: "student-dashboard.html"
+        safety_admin: "safety-dashboard.html"
     };
 
     const requiredRole = document.body.dataset.requiredRole;
@@ -391,8 +390,7 @@
         const needsNodes = [
             "university",
             "drrm",
-            "safety",
-            "responder"
+            "safety"
         ].includes(dashboard);
 
         try {

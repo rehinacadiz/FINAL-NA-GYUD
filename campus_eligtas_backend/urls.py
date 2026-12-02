@@ -25,7 +25,7 @@ urlpatterns = [
     path('', RedirectView.as_view(url='/static/frontend/index.html', permanent=False)),
     path('admin/', admin.site.urls),
     path('api/', include(router.urls)),
-    path('api/accounts/', include('accounts.urls')), # Routes /api/accounts/register/
+    path('api/accounts/', include('accounts.urls')),
     path('api/accounts/login/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/accounts/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('api/', include('emergencies.urls')),
