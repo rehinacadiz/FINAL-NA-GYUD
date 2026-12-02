@@ -10,7 +10,11 @@ import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-DEBUG = os.environ.get("DJANGO_DEBUG", "true").lower() in {"1", "true", "yes"}
+render_hostname = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
+DEBUG = (
+    not render_hostname
+    and os.environ.get("DJANGO_DEBUG", "true").lower() in {"1", "true", "yes"}
+)
 
 SECRET_KEY = os.environ.get("SECRET_KEY")
 if not SECRET_KEY:
@@ -18,7 +22,6 @@ if not SECRET_KEY:
         raise RuntimeError("SECRET_KEY must be configured when DEBUG is disabled.")
     SECRET_KEY = "local-development-only-insecure-key"
 
-render_hostname = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
 ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
 if render_hostname:
     ALLOWED_HOSTS.append(render_hostname)
